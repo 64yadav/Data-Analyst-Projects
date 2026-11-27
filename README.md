@@ -1,195 +1,130 @@
-<!-- ============ HEADER (animated waving banner) ============ -->
-<div align="center">
+# E-commerce Sales & Profit Analytics
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:00d4ff&height=220&section=header&text=Data%20Analytics%20Portfolio&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Excel%20%7C%20SQL%20%7C%20Power%20BI%20%7C%20Python&descSize=18&descAlignY=60" alt="Data Analytics Portfolio banner" width="100%"/>
-
-<!-- Typing animation -->
-<a href="https://github.com/YOUR-USERNAME">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=00D4FF&center=true&vCenter=true&width=700&lines=Business+questions+%E2%86%92+Clean+data+%E2%86%92+Insights;Excel+%7C+SQL+%7C+Power+BI+%7C+Python;Hands-on+projects+on+messy%2C+real-world+style+data" alt="Typing animation" />
-</a>
-
-<br/>
-
-![Excel](https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
 
-<br/>
-
-![Projects](https://img.shields.io/badge/Projects-4-00d4ff?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Actively_Updated-success?style=flat-square)
-![Focus](https://img.shields.io/badge/Focus-Data_Analyst_Roles-blue?style=flat-square)
-
-</div>
+A NumPy-based analysis of an e-commerce store's sales data. The project finds which products and months drive revenue and profit, where margins are weak, and which product is losing ground.
 
 ---
 
-## 📑 Table of Contents
+## 📌 Business Problem
 
-- [About Me](#-about-me)
-- [Tools & Skills](#-tools--skills)
-- [Projects](#-projects)
-- [Featured Project: E-commerce Sales & Profit Analytics](#-featured-project-e-commerce-sales--profit-analytics)
-- [Repository Structure](#-repository-structure)
-- [Learning Roadmap](#-learning-roadmap)
-- [Contact](#-contact)
+An online electronics store sells six products. The management wants clear answers to these questions:
+
+1. Which products and months bring the most revenue and profit?
+2. Do high-selling products also earn a high margin?
+3. Is growth coming from higher volume or from better margins?
+4. Which products need attention?
 
 ---
 
-## 👋 About Me
+## 🗃 Dataset
 
-I'm **Ranjeet Yadav** from Bihar, India. I come from a B.Com background and taught myself data analytics using Excel, SQL, Power BI, and Python. I'm building my skills toward a **Data Analyst** role.
+| Item | Details |
+| --- | --- |
+| **Products** | Laptop, Mobile, Tablet, Monitor, Keyboard, Headphones |
+| **Period** | 4 months (January to April) |
+| **Fields** | Units sold, selling price, cost price |
+| **Derived metrics** | Revenue, profit, profit margin (%) |
 
-This repository is where I keep my project work. Each project follows the same flow:
+**Formulas used**
 
 ```
-Business Question  →  Data Cleaning  →  Analysis  →  Visualization  →  Insights
+Revenue        = Units Sold x Selling Price
+Profit         = Units Sold x (Selling Price - Cost Price)
+Profit Margin  = Profit / Revenue x 100
 ```
 
 ---
 
-## 🛠 Tools & Skills
+## 🔍 Approach
 
-<table>
-  <tr>
-    <th align="center">Tool</th>
-    <th align="left">What I use it for</th>
-  </tr>
-  <tr>
-    <td align="center"><b>Excel</b></td>
-    <td>Data cleaning, formulas, pivot tables, dashboards</td>
-  </tr>
-  <tr>
-    <td align="center"><b>SQL</b></td>
-    <td>Joins, aggregations, subqueries, window functions</td>
-  </tr>
-  <tr>
-    <td align="center"><b>Power BI</b></td>
-    <td>Data modelling, DAX measures, interactive dashboards</td>
-  </tr>
-  <tr>
-    <td align="center"><b>Python</b></td>
-    <td>NumPy for calculations, Pandas for cleaning and analysis (in progress)</td>
-  </tr>
-</table>
+```
+Load data  →  Calculate revenue, profit, margin  →  Rank and filter  →  Compare months  →  Insights
+```
+
+| Step | What was done | NumPy technique |
+| --- | --- | --- |
+| 1 | Revenue and profit for every product and month | Broadcasting |
+| 2 | Totals per product and per month | Axis-wise aggregation (`sum`) |
+| 3 | Best product by revenue and by profit | `argmax` |
+| 4 | Full revenue ranking of products | `argsort` |
+| 5 | Products with high revenue but low margin | Boolean masking (multi-condition) |
+| 6 | Month-over-month unit trend labels | `np.select` |
+| 7 | January vs April change (absolute and %) | Array arithmetic |
 
 ---
 
-## 📂 Projects
+## 📊 Key Insights
 
-| # | Project | Tools | What it covers | Link |
-|:-:|---------|:-----:|----------------|:----:|
-| 1 | **E-commerce Sales & Profit Analytics** | `Python` `NumPy` | Revenue, profit and margin by product and month, ranking, filtering, month-over-month trends | [View](./python/ecommerce-sales-profit-analytics) |
-| 2 | **BiharMart: Messy Data Cleaning** | `Excel` | Cleaning and analysing a messy retail dataset | [View](./excel) |
-| 3 | **BiharMart: Business Queries** | `SQL` | Answering business questions with SQL on the same dataset | [View](./sql) |
-| 4 | **BiharMart: Dashboard** | `Power BI` | Interactive dashboard with KPIs and filters | [View](./power-bi) |
-
-> 🔧 Replace the links above with your actual folder or file paths. Remove any row for a project that isn't finished yet.
+| # | Insight | Evidence |
+| --- | --- | --- |
+| 1 | **Revenue is concentrated in two products** | Laptop and Mobile together give about **68% of revenue** and about **65% of profit** |
+| 2 | **Margin and volume do not match** | Keyboard has the **highest margin (40%)** but only about **2% of revenue**. Tablet has the **lowest margin (13.6%)** yet is the **third-largest** product by revenue |
+| 3 | **Growth is driven by volume, not margin** | Monthly revenue rose from **₹65.8L (Jan)** to **₹82.8L (Apr)**, a gain of about **25.8%**, while the monthly margin stayed near **17%** |
+| 4 | **One product is declining** | **Monitor** is the only product whose revenue fell from January to April (**-8.57%**) |
 
 ---
 
-## ⭐ Featured Project: E-commerce Sales & Profit Analytics
+## 💡 Suggested Actions
 
-**Business question:** Which products and months drive revenue and profit, and where is the business at risk?
+| Finding | Suggested action |
+| --- | --- |
+| Laptop and Mobile carry most of the revenue | Keep stock and pricing for these two stable, since a drop here affects the whole business |
+| Keyboard earns the best margin but sells little | Promote it with bundle offers (for example with Laptop purchases) to raise total profit |
+| Tablet sells well on a thin margin | Review its cost price or selling price to improve profit per unit |
+| Monitor revenue is falling | Check pricing, stock availability and demand before the decline continues |
+| Margin is flat while revenue grows | Look for cost savings or price changes to turn volume growth into higher profit |
 
-**Dataset:** 6 products (Laptop, Mobile, Tablet, Monitor, Keyboard, Headphones) across 4 months (Jan to Apr), with units sold, selling price, and cost price.
+---
 
-**Techniques used:** broadcasting, boolean masking, `np.select`, `argmax`, `argsort`, axis-wise aggregation.
+## 🧮 Questions Solved
 
-<details>
-<summary><b>📊 Key findings (click to expand)</b></summary>
-
-<br/>
-
-| Insight | Evidence |
-|---------|----------|
-| **Revenue is concentrated** | Laptop and Mobile together contribute about 68% of total revenue and about 65% of total profit |
-| **Margin and volume don't match** | Keyboard has the highest margin (40%) but only about 2% of revenue. Tablet has the lowest margin (13.6%) but is the third-largest by revenue |
-| **Growth is volume-driven** | Monthly revenue grew from ₹65.8L (Jan) to ₹82.8L (Apr), about +25.8%, while monthly margin stayed flat at roughly 17% |
-| **One product is declining** | Monitor is the only product whose revenue fell from Jan to Apr (-8.57%) |
-
-</details>
-
-<details>
-<summary><b>🧮 Questions solved</b></summary>
-
-<br/>
-
-- Total units, revenue, profit, and profit margin per product
+- Total units, revenue, profit and profit margin for each product
 - Monthly revenue and profit
-- Top product by revenue and by profit, plus full revenue ranking
-- Multi-condition filtering (high revenue and low margin)
-- Best sales month per product, and best product per month
+- Top product by revenue and by profit, with the full revenue ranking
+- Products with high revenue but low margin (multi-condition filtering)
+- Best sales month for each product, and best product for each month
 - January vs April revenue: absolute and percentage change
-- March to April unit trend classification
+- March to April unit trend classification (increase, decrease, no change)
 - Monthly profit margin
 
-</details>
-
 ---
 
-## 🗂 Repository Structure
+## 🚀 How to Run
 
-```
-data-analytics-portfolio/
-│
-├── 📁 excel/
-│   └── BiharMart cleaning workbook, screenshots, README
-│
-├── 📁 sql/
-│   └── Queries (.sql), schema, README
-│
-├── 📁 power-bi/
-│   └── Dashboard (.pbix), screenshots, README
-│
-├── 📁 python/
-│   └── ecommerce-sales-profit-analytics/
-│       └── notebook (.ipynb), README
-│
-└── 📄 README.md
+```bash
+pip install numpy jupyter
+jupyter notebook "E-commerce Sales & Profit Analytics System.ipynb"
 ```
 
-Each project folder has its own README with the problem statement, dataset description, approach, key findings, and screenshots.
+Run the cells from top to bottom to reproduce every result above.
 
 ---
 
-## 🎯 Learning Roadmap
+## 📁 Project Files
 
-- [x] Excel: cleaning, formulas, pivot tables
-- [x] SQL: joins, aggregations, subqueries
-- [x] Power BI: modelling and dashboards
-- [x] Python: NumPy
-- [ ] Python: Pandas
-- [ ] Python: Matplotlib / Seaborn visualization
-- [ ] End-to-end project combining SQL + Python + Power BI
+```
+Data-Analyst-Projects/
+├── E-commerce Sales & Profit Analytics System.ipynb
+└── README.md
+```
 
 ---
 
-## 📈 GitHub Stats
+## 🛠 Tools Used
 
-<div align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=YOUR-USERNAME&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="GitHub stats" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR-USERNAME&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="Top languages" />
-
-</div>
+- **Python 3**
+- **NumPy** for all calculations
+- **Jupyter Notebook** for analysis and documentation
 
 ---
 
-## 📬 Contact
+## 👤 Author
 
-<div align="center">
+**Ranjeet Yadav**, Junior Data Analyst
 
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/YOUR-USERNAME)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/YOUR-LINKEDIN)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:YOUR-EMAIL)
-
-<br/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00d4ff,50:203a43,100:0f2027&height=120&section=footer" alt="footer" width="100%"/>
-
-</div>
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/64yadav)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ranjeet-yadav-4b76a43b5)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:yadav64data@gmail.com)
